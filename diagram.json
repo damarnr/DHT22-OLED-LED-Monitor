@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "damarnurrahman",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-mini",
+      "id": "bb1",
+      "top": 96.9,
+      "left": 3.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-s2-devkitm-1",
+      "id": "esp",
+      "top": -215.51,
+      "left": 42.97,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -306.9,
+      "left": 282.6,
+      "attrs": { "temperature": "-13.4" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -121.66,
+      "left": 211.43,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -176.4,
+      "left": 445.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -140.05,
+      "left": 374.4,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "r1:2", "led1:C", "black", [ "v0" ] ],
+    [ "bb1:17b.f", "r1:1", "black", [ "v19.2", "h259.2", "v-393.6", "h38.4" ] ],
+    [ "oled1:GND", "bb1:17b.g", "black", [ "v-38.4", "h96", "v422.4", "h-278.4" ] ],
+    [ "dht1:GND", "bb1:17b.h", "black", [ "v28.8", "h28.8", "v441.6", "h-297.6" ] ],
+    [ "dht1:SDA", "esp:4", "gold", [ "v57.6", "h19.3", "v163.2", "h-297.8", "v-172.8" ] ],
+    [ "esp:3V3", "bb1:3b.j", "red", [ "h-28.8", "v230.4", "h19.2" ] ],
+    [ "oled1:SDA", "esp:21", "gray", [ "v-48", "h-115.13", "v134.4" ] ],
+    [ "oled1:SCL", "esp:19", "blue", [ "v-28.8", "h-95.7", "v134.4" ] ],
+    [ "dht1:VCC", "bb1:3b.i", "red", [ "h-115.2", "v230.4", "h-134.4" ] ],
+    [ "led1:A", "bb1:3b.g", "red", [ "v9.6", "h-105.6", "v182.4", "h-297.6" ] ],
+    [ "oled1:VCC", "bb1:3b.h", "red", [ "v-19.2", "h-67.05", "v182.4", "h-134.4" ] ],
+    [ "esp:GND.2", "bb1:17b.i", "black", [ "v-38.4", "h-124.8", "v489.6", "h38.4" ] ]
+  ],
+  "dependencies": {}
+}
